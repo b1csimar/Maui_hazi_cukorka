@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiCukorka.Edit"
+             xmlns:local="clr-namespace:MauiCukorka"
+             Title="Edit">
+    <VerticalStackLayout>
+        <Label 
+            Text="Edit"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+
+        <Label 
+            Text="Name"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+
+        <Entry x:Name="NameEntry" />
+
+        <Label 
+            Text="Price"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+
+        <Entry x:Name="PriceEntry" />
+
+        <Label 
+            Text="Quantity"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" />
+
+        <Entry x:Name="QuantityEntry" />
+
+        <Button
+            x:Name="Save"
+            Text="Mentés"
+            Clicked="OnSaveClickedAsync" />
+    </VerticalStackLayout>
+</ContentPage>

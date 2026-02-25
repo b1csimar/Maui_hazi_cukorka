@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MauiCukorka"
+             x:Class="MauiCukorka.Shop"
+             Title="Rendelés">
+    <ScrollView>
+        <VerticalStackLayout Padding="30,0" Spacing="25">
+            <Label 
+                Text="Cukorka Rendelés"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Grid Padding="10" BackgroundColor="LightGray">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="1*" />
+                    <ColumnDefinition Width="1*" />
+                    <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="0" Text="Cukorka neve" FontAttributes="Bold" />
+                <Label Grid.Column="1" Text="Ár" FontAttributes="Bold" />
+                <Label Grid.Column="2" Text="Készlet" FontAttributes="Bold" />
+                <Label Grid.Column="3" Text="Művelet" FontAttributes="Bold" />
+            </Grid>
+
+            <CollectionView x:Name="SugarsView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="local:Sugar">
+                        <Grid Padding="10" Margin="0,5">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Text="{Binding Name}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding Price, StringFormat='{0} Ft'}" VerticalOptions="Center" />
+                            <Label Grid.Column="2" Text="{Binding Quantity, StringFormat='{0} db'}" VerticalOptions="Center" />
+                            <Button Grid.Column="3"
+                                    Text="Rendelés"
+                                    Clicked="OnOrderClicked"
+                                    BackgroundColor="Green"
+                                    TextColor="White" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

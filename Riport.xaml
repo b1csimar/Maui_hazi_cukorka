@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MauiCukorka"
+             x:Class="MauiCukorka.Riport"
+             Title="Riport">
+    <ScrollView>
+        <VerticalStackLayout Padding="30,0" Spacing="25">
+            <Label 
+                Text="Rendelési Riport"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Frame BorderColor="Gray" CornerRadius="10" Padding="15">
+                <VerticalStackLayout Spacing="10">
+                    <Label x:Name="TotalOrdersLabel" Text="Összes rendelés: 0 db" FontSize="18" FontAttributes="Bold" />
+                    <Label x:Name="TotalRevenueLabel" Text="Összes bevétel: 0 Ft" FontSize="18" FontAttributes="Bold" />
+                    <Label x:Name="MostPopularLabel" Text="Legnépszerűbb cukorka: -" FontSize="18" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="Rendelések részletei:" FontSize="20" FontAttributes="Bold" Margin="0,20,0,0" />
+
+            <Grid Padding="10" BackgroundColor="LightGray">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.5*" />
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="1*" />
+                    <ColumnDefinition Width="1.5*" />
+                    <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="0" Text="ID" FontAttributes="Bold" />
+                <Label Grid.Column="1" Text="Cukorka" FontAttributes="Bold" />
+                <Label Grid.Column="2" Text="Mennyiség" FontAttributes="Bold" />
+                <Label Grid.Column="3" Text="Dátum" FontAttributes="Bold" />
+                <Label Grid.Column="4" Text="Összeg" FontAttributes="Bold" />
+            </Grid>
+
+            <CollectionView x:Name="OrdersView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="local:Order">
+                        <Grid Padding="10" Margin="0,5">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="0.5*" />
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="1.5*" />
+                                <ColumnDefinition Width="1*" />
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Text="{Binding Id}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding SugarName}" VerticalOptions="Center" />
+                            <Label Grid.Column="2" Text="{Binding Quantity, StringFormat='{0} db'}" VerticalOptions="Center" />
+                            <Label Grid.Column="3" Text="{Binding OrderDate, StringFormat='{0:yyyy-MM-dd HH:mm}'}" VerticalOptions="Center" />
+                            <Label Grid.Column="4" Text="{Binding TotalPrice, StringFormat='{0} Ft'}" VerticalOptions="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label x:Name="NoOrdersLabel" 
+                   Text="Még nincs rendelés"
+                   HorizontalOptions="Center"
+                   FontSize="16"
+                   TextColor="Gray"
+                   IsVisible="False"
+                   Margin="0,20,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

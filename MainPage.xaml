@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MauiCukorka"
+             x:Class="MauiCukorka.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Button
+                x:Name="AddNew"
+                Text="Új létrehozás" 
+                Clicked="OnAddNewClickedAsync"
+                HorizontalOptions="Fill" />
+
+            <Grid Padding="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*" />
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="2*" />
+                    <ColumnDefinition Width="1*" />
+                </Grid.ColumnDefinitions>
+                <Label Grid.Column="0" Text="Id" />
+                <Label Grid.Column="1" Text="Name" />
+                <Label Grid.Column="2" Text="Price" />
+                <Label Grid.Column="3" Text="Quantity" />
+                <Label Grid.Column="4" Text="Action" />
+            </Grid>
+
+            <CollectionView x:Name="SugarsView" >
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="local:Sugar">
+                        <Grid Padding="10">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="2*" />
+                                <ColumnDefinition Width="1*" />
+                                <ColumnDefinition Width="0.5*" />
+                                <ColumnDefinition Width="0.5*" />
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Text="{Binding Id}" />
+                            <Label Grid.Column="1" Text="{Binding Name}" />
+                            <Label Grid.Column="2" Text="{Binding Price}" />
+                            <Label Grid.Column="3" Text="{Binding Quantity}" />
+                            <Button Grid.Column="4"
+                                Text="Törlés"
+                                Clicked="OnDeleteClickedAsync" />
+                            <Button Grid.Column="5"
+                                Text="Módosítás"
+                                Clicked="OnEditClickedAsync" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiCukorka.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiCukorka"
+    Title="MauiCukorka">
+
+    <ShellContent
+        Title="Készlet"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage"
+        Icon="home.png" />
+    <ShellContent
+        Title="Rendelés"
+        ContentTemplate="{DataTemplate local:Shop}"
+        Route="Shop"
+        Icon="cart.png" />
+    <ShellContent
+        Title="Riport"
+        ContentTemplate="{DataTemplate local:Riport}"
+        Route="Riport"
+        Icon="chart.png" />
+
+</Shell>
